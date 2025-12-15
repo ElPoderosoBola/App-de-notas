@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp4.MainPage"
+             Title="Mis Notas">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Button Text="Nueva Nota" Clicked="OnNuevaNotaClicked" BackgroundColor="#4CAF50" TextColor="White"/>
+        
+        <CollectionView x:Name="NotasCollectionView" SelectionMode="Single" SelectionChanged="OnNotaSeleccionada">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="15" Margin="5" BackgroundColor="#F5F5F5" CornerRadius="10">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                <Label Text="{Binding Titulo}" FontSize="18" FontAttributes="Bold"/>
+                                <Label Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy HH:mm}'}" FontSize="14" TextColor="Gray"/>
+                            </VerticalStackLayout>
+                            
+                            <Button Grid.Column="1" 
+                                    Text="X" 
+                                    BackgroundColor="#F44336" 
+                                    TextColor="White"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    CornerRadius="25"
+                                    FontSize="20"
+                                    FontAttributes="Bold"
+                                    Clicked="OnEliminarNotaClicked"
+                                    CommandParameter="{Binding .}"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+
+</ContentPage>

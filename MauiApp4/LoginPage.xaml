@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp4.LoginPage"
+             Title="Login"
+             BackgroundColor="#F5F5F5">
+    <VerticalStackLayout VerticalOptions="Center" Padding="40" Spacing="20">
+        
+        <Label Text="Bienvenido" 
+               FontSize="32" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center"
+               TextColor="#333333"/>
+        
+        <Frame Padding="20" 
+               BackgroundColor="White" 
+               CornerRadius="10" 
+               HasShadow="True">
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Usuario" FontSize="16" TextColor="#666666"/>
+                <Entry x:Name="EntryUsuario" 
+                       Placeholder="Introduce tu usuario"
+                       BackgroundColor="#F9F9F9"/>
+                
+                <Label Text="Contrasena" FontSize="16" TextColor="#666666"/>
+                <Entry x:Name="EntryContrasena" 
+                       Placeholder="Introduce tu contrasena" 
+                       IsPassword="True"
+                       BackgroundColor="#F9F9F9"/>
+                
+                <Button Text="Entrar" 
+                        Clicked="OnEntrarClicked" 
+                        BackgroundColor="#2196F3" 
+                        TextColor="White"
+                        Margin="0,20,0,0"/>
+            </VerticalStackLayout>
+        </Frame>
+        
+    </VerticalStackLayout>
+</ContentPage>
